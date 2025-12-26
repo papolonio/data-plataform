@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: dashboard-corporativo
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=development
+      - DB_MODE=sqlite
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    command: python run.py
+    restart: unless-stopped

@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Análise de OS{% endblock %}
+
+{% block page_title %}Análise de OS{% endblock %}
+{% block page_subtitle %}Dashboard executivo de vendas{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Filtros -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+            <div>
+                <h3 class="text-sm font-medium text-gray-700">Filtros</h3>
+            </div>
+            <div class="flex items-center gap-3">
+                <!-- Toggle Agrupamento -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-gray-600">Agrupamento:</span>
+                    <div class="inline-flex rounded-lg border border-gray-300">
+                        <a href="?agrupamento=mes"
+                           class="px-4 py-2 text-sm font-medium {% if agrupamento == 'mes' %}bg-blue-600 text-white{% else %}bg-white text-gray-700 hover:bg-gray-50{% endif %} rounded-l-lg">
+                            Mês
+                        </a>
+                        <a href="?agrupamento=semana"
+                           class="px-4 py-2 text-sm font-medium {% if agrupamento == 'semana' %}bg-blue-600 text-white{% else %}bg-white text-gray-700 hover:bg-gray-50{% endif %} rounded-r-lg border-l border-gray-300">
+                            Semana
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+        <!-- Card 1: Faturamento Líquido -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-600">Faturamento Líquido</p>
+                    <p class="text-2xl font-semibold text-gray-900 mt-2">
+                        R$ {{ "{:,.2f}".format(kpis.faturamento_liquido) }}
+                    </p>
+                    {% if kpis.var_faturamento != 0 %}
+                    <p class="text-xs mt-2 {% if kpis.var_faturamento > 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                        {% if kpis.var_faturamento > 0 %}▲{% else %}▼{% endif %} {{ "{:.2f}".format(kpis.var_faturamento|abs) }}%
+                    </p>
+                    {% endif %}
+                </div>
+                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Quantidade de OS -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-600">Quantidade de OS</p>
+                    <p class="text-2xl font-semibold text-gray-900 mt-2">
+                        {{ "{:,}".format(kpis.quantidade_os) }}
+                    </p>
+                    {% if kpis.var_quantidade != 0 %}
+                    <p class="text-xs mt-2 {% if kpis.var_quantidade > 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                        {% if kpis.var_quantidade > 0 %}▲{% else %}▼{% endif %} {{ "{:.2f}".format(kpis.var_quantidade|abs) }}%
+                    </p>
+                    {% endif %}
+                </div>
+                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Ticket Médio -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-600">Ticket Médio</p>
+                    <p class="text-2xl font-semibold text-gray-900 mt-2">
+                        R$ {{ "{:,.2f}".format(kpis.ticket_medio) }}
+                    </p>
+                    {% if kpis.var_ticket != 0 %}
+                    <p class="text-xs mt-2 {% if kpis.var_ticket > 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                        {% if kpis.var_ticket > 0 %}▲{% else %}▼{% endif %} {{ "{:.2f}".format(kpis.var_ticket|abs) }}%
+                    </p>
+                    {% endif %}
+                </div>
+                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4: Faturamento Acumulado -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-600">Faturamento Acumulado</p>
+                    <p class="text-2xl font-semibold text-gray-900 mt-2">
+                        R$ {{ "{:,.2f}".format(kpis.faturamento_acumulado) }}
+                    </p>
+                    {% if kpis.var_acumulado != 0 %}
+                    <p class="text-xs mt-2 {% if kpis.var_acumulado > 0 %}text-green-600{% else %}text-red-600{% endif %}">
+                        {% if kpis.var_acumulado > 0 %}▲{% else %}▼{% endif %} {{ "{:.2f}".format(kpis.var_acumulado|abs) }}%
+                    </p>
+                    {% endif %}
+                </div>
+                <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gráficos Principais -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Faturamento ao Longo do Tempo -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="mb-4">
+                <h3 class="text-base font-semibold text-gray-900">Faturamento ao Longo do Tempo</h3>
+                <p class="text-sm text-gray-500 mt-1">Evolução {% if agrupamento == 'semana' %}semanal{% else %}mensal{% endif %} do faturamento</p>
+            </div>
+            <div id="chart-faturamento-tempo"></div>
+        </div>
+
+        <!-- Faturamento por Loja -->
+        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div class="mb-4">
+                <h3 class="text-base font-semibold text-gray-900">Faturamento por Loja</h3>
+                <p class="text-sm text-gray-500 mt-1">Ranking de performance por unidade</p>
+            </div>
+            <!-- Container com scroll fixo e scrollbar customizada -->
+            <div class="h-[400px] overflow-y-auto overflow-x-hidden pr-2 custom-scrollbar">
+                <div id="chart-faturamento-loja" class="w-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalhamento Closer - 3 Gráficos -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div class="mb-4">
+            <h3 class="text-lg font-semibold text-gray-900">Performance por Closer</h3>
+            <p class="text-sm text-gray-500 mt-1">Análise completa dos fechadores</p>
+        </div>
+
+        <!-- Grid com 3 colunas para os 3 gráficos -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Faturamento -->
+            <div>
+                <h4 class="text-sm font-medium text-gray-700 mb-3">Faturamento</h4>
+                <div style="height: 400px; overflow-y: auto; overflow-x: hidden;" id="chart-closer-faturamento"></div>
+            </div>
+
+            <!-- Quantidade OS -->
+            <div>
+                <h4 class="text-sm font-medium text-gray-700 mb-3">Quantidade de OS</h4>
+                <div style="height: 400px; overflow-y: auto; overflow-x: hidden;" id="chart-closer-quantidade"></div>
+            </div>
+
+            <!-- Ticket Médio -->
+            <div>
+                <h4 class="text-sm font-medium text-gray-700 mb-3">Ticket Médio</h4>
+                <div style="height: 400px; overflow-y: auto; overflow-x: hidden;" id="chart-closer-ticket"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalhamento PVL -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div class="mb-4">
+            <h3 class="text-lg font-semibold text-gray-900">Faturamento por PVL</h3>
+            <p class="text-sm text-gray-500 mt-1">Performance dos pré-vendedores de loja</p>
+        </div>
+        <div style="height: 400px; overflow-y: auto; overflow-x: hidden;" id="chart-pvl"></div>
+    </div>
+
+    <!-- Detalhamento PVE -->
+    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div class="mb-4">
+            <h3 class="text-lg font-semibold text-gray-900">Faturamento por PVE</h3>
+            <p class="text-sm text-gray-500 mt-1">Performance dos pré-vendedores externos</p>
+        </div>
+        <div style="height: 400px; overflow-y: auto; overflow-x: hidden;" id="chart-pve"></div>
+    </div>
+
+    <!-- Info RLS -->
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+        <div class="flex items-start">
+            <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+            <div>
+                <p class="text-sm font-semibold text-blue-900">Row Level Security (RLS) Ativo</p>
+                <p class="text-sm text-blue-700 mt-1">
+                    Os dados exibidos são filtrados automaticamente baseados no seu nível de acesso:
+                    <span class="font-semibold">{{ user.role }}</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Renderizar todos os gráficos
+    const chartFaturamentoTempo = {{ chart_faturamento_tempo | safe }};
+    const chartFaturamentoLoja = {{ chart_faturamento_loja | safe }};
+    const chartsCloser = {{ charts_closer | tojson | safe }};
+    const chartPVL = {{ charts_pvl | safe }};
+    const chartPVE = {{ charts_pve | safe }};
+
+    // Configuração para remover barra de ferramentas e manter apenas hover
+    const config = {
+        displayModeBar: false,  // Remove barra de ferramentas
+        responsive: true,
+        scrollZoom: false  // Desabilita zoom com scroll
+    };
+
+    // Gráficos principais
+    Plotly.newPlot('chart-faturamento-tempo', chartFaturamentoTempo.data, chartFaturamentoTempo.layout, config);
+    Plotly.newPlot('chart-faturamento-loja', chartFaturamentoLoja.data, chartFaturamentoLoja.layout, config);
+
+    // Detalhamento Closer - 3 gráficos
+    const closerFaturamento = JSON.parse(chartsCloser.faturamento);
+    const closerQuantidade = JSON.parse(chartsCloser.quantidade);
+    const closerTicket = JSON.parse(chartsCloser.ticket);
+
+    Plotly.newPlot('chart-closer-faturamento', closerFaturamento.data, closerFaturamento.layout, config);
+    Plotly.newPlot('chart-closer-quantidade', closerQuantidade.data, closerQuantidade.layout, config);
+    Plotly.newPlot('chart-closer-ticket', closerTicket.data, closerTicket.layout, config);
+
+    // Detalhamentos PVL e PVE
+    Plotly.newPlot('chart-pvl', chartPVL.data, chartPVL.layout, config);
+    Plotly.newPlot('chart-pve', chartPVE.data, chartPVE.layout, config);
+</script>
+{% endblock %}
